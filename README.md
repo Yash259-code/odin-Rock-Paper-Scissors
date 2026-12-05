@@ -2,12 +2,14 @@
 
 A console-based Rock Paper Scissors game built as part of [The Odin Project](https://www.theodinproject.com/) Foundations curriculum.
 
+**[Live Demo]([https://<your-username>.github.io/<your-repo-name>/](https://yash259-code.github.io/odin-Rock-Paper-Scissors/))**
+
 ## How to Play
 
-1. Open `index.html` in a web browser.
-2. Open the browser's Developer Tools console (`F12` or `Ctrl + Shift + J`).
-3. Refresh the page to start a 5-round game.
-4. Enter `rock`, `paper`, or `scissors` in the prompt for each round and check the console for round results and the final winner.
+1. Open the [Live Demo]([https://<your-username>.github.io/<your-repo-name>/](https://yash259-code.github.io/odin-Rock-Paper-Scissors/)) (or open `index.html` locally in your browser).
+2. Open the browser's Developer Tools console (`F12` or `Ctrl + Shift + J`) and refresh the page to start a fresh match.
+3. Enter `rock`, `paper`, or `scissors` in the prompt for each of the 5 rounds.
+4. Check the console to see each round's outcome and the final winner.
 
 ## Features
 
