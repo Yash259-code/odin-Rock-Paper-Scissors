@@ -1,67 +1,62 @@
+const rockBtn = document.querySelector("#rockBtn");
+const paperBtn = document.querySelector("#paperBtn");
+const scissorsBtn = document.querySelector("#scissorsBtn");
+const output = document.querySelector(".output");
+const score = document.querySelector("#score");
+let humanScore = 0;
+let computerScore = 0;
+score.textContent = `You : ${humanScore}   |   Computer : ${computerScore}`;
+
 function getComputerChoice(){
     let num = Math.floor(Math.random()*3);
-    if(num == 0) return "rock"; else if(num == 1) return "paper"; else return "scissors";
+    if(num == 0) return "Rock"; else if(num == 1) return "Paper"; else return "Scissors";
 }
 
-function getHumanChoice(){
-    let myWord = prompt("Enter word: ");
-    return myWord.toLowerCase();
-}
-
-function playGame(){
-    let humanScore = 0;
-    let computerScore = 0;
-
-    for(let i = 0; i < 5; i++){
-        playRound(getComputerChoice(), getHumanChoice());
+function playRound(myWord){
+    let word = getComputerChoice();
+    let num = 0;
+    if(word == "Rock"){
+        if(myWord == "Scissors")
+            num = 2;
+        else if (myWord == "Paper")
+            num = 1;
     }
-
-    function playRound(word, myWord){
-
-        if(word == "rock"){
-            if(myWord == "rock")
-                console.log("Tie " + word + " " + myWord);
-            else if(myWord == "scissors"){
-                console.log("You Lose " + word + " " + myWord);
-                computerScore++;
-            }
-            else{
-                console.log("You Win " + word + " " + myWord);
-                humanScore++;
-            }
-        }
-        else if(word == "paper"){
-            if(myWord == "paper")
-                console.log("Tie " + word + " " + myWord);
-            else if(myWord == "rock"){
-                console.log("You Lose " + word + " " + myWord);
-                computerScore++;
-            }
-            else{
-                console.log("You Win " + word + " " + myWord);
-                humanScore++;
-            }
-        }
-        else{
-            if(myWord == "scissors")
-                console.log("Tie " + word + " " + myWord);
-            else if(myWord == "paper"){
-                console.log("You Lose " + word + " " + myWord);
-                computerScore++;
-            }
-            else{
-                console.log("You Win " + word + " " + myWord);
-                humanScore++;
-            }
-        }
+    else if(word == "Paper"){
+        if(myWord == "Rock")
+            num = 2;
+        else if (myWord == "Scissors")
+            num = 1;
     }
+    else{
+        if(myWord == "Paper")
+            num = 2;
+        else if(myWord == "Rock")
+            num = 1;
+    }
+    const sentence = document.createElement("p");
+    if(num == 1){
+        sentence.textContent = `YOU WIN! ${myWord} beats ${word}`;
+        humanScore++;
+    }
+    else if(num == 0)
+        sentence.textContent = `TIE! Both chose ${word}`;
+    else{
+        sentence.textContent = `YOU LOSE! ${word} beats ${myWord}`;
+        computerScore++;     
+    }
+    output.appendChild(sentence);
+    score.textContent = `You : ${humanScore}   |   Computer : ${computerScore}`;
 
-    if(humanScore == computerScore)
-        console.log("Match Tied!");
-    else if(humanScore > computerScore)
-        console.log("Human won!");
-    else
-        console.log("Computer won!");
+    if(humanScore >= 5 || computerScore >= 5) {
+        const final = document.createElement("h2");
+        final.textContent = humanScore >= 5 ? "YOU WON!" : "COMPUTER WON!";
+        document.body.append(final);
+        RockBtn.disabled = true;
+        PaperBtn.disabled = true;
+        ScissorsBtn.disabled = true;
+    }
 }
 
-playGame();
+rockBtn.addEventListener("click", () => {playRound("Rock")});
+paperBtn.addEventListener("click", () => {playRound("Paper")});
+scissorsBtn.addEventListener("click", () => {playRound("Scissors")});
